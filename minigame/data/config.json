@@ -1,0 +1,108 @@
+{
+	"tick": 0.05,
+	"fight_seconds": 30,
+	"min_timer": 0.25,
+	"chain_limit": 8,
+	"forms_cap": 40,
+	"meeting_rate": 5,
+	"board_slots": 8,
+	"reserve_slots": 10,
+	"pocket_slots": 3,
+	"policy_slots": 2,
+	"quotas": [150, 240, 340, 430, 520, 620],
+	"rank_quota_step": 0.35,
+	"start_money": 10,
+	"round_income": 4,
+	"over_quota_step": 0.2,
+	"over_quota_max": 4,
+	"lunch_money": 5,
+	"rarity_cost": {
+		"C": 3,
+		"R": 5,
+		"E": 8,
+		"L": 12
+	},
+	"rarity_weight": {
+		"C": 60,
+		"R": 28,
+		"E": 10,
+		"L": 2
+	},
+	"rarity_min_rank": {
+		"C": 1,
+		"R": 1,
+		"E": 1,
+		"L": 1
+	},
+	"shop_cards": 3,
+	"reroll_cost": 1,
+	"reroll_step": 1,
+	"binder_min": 30,
+	"overtime_voucher_seconds": 10,
+	"ratings": [
+		[
+			"S",
+			2.0
+		],
+		[
+			"A",
+			1.5
+		],
+		[
+			"B",
+			1.25
+		],
+		[
+			"C",
+			1.0
+		],
+		[
+			"D",
+			0.0
+		]
+	],
+	"leftovers_effects": [
+		[
+			"best",
+			"Best Thing Ever"
+		],
+		[
+			"sugar",
+			"Sugar Rush"
+		],
+		[
+			"sharing",
+			"Sharing Is Caring"
+		],
+		[
+			"seconds",
+			"Second Helping"
+		],
+		[
+			"coma",
+			"Food Coma"
+		],
+		[
+			"smell",
+			"Questionable Smell"
+		],
+		[
+			"indigestion",
+			"Indigestion"
+		],
+		[
+			"restroom",
+			"Run to the Restroom"
+		]
+	],
+  "blocks": {
+    "normal": {"name": "Normal shift", "text": "A regular work block", "quota": 1.0, "pay": 0},
+    "rush": {"name": "Rush job", "text": "Only 20s. Smaller quota, +$3 if met", "quota": 0.6, "pay": 3},
+    "edges_half": {"name": "Client: by the window", "text": "Edge desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
+    "center_half": {"name": "Client: broken vent", "text": "The two middle desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
+    "slow_start": {"name": "Client: long briefing", "text": "No attacks for 6s. +$5 if met", "quota": 0.7, "pay": 5},
+    "rival": {"name": "Rival team", "text": "Beat their score: +$6", "quota": 1.6, "pay": 6}
+  },
+  "departments": {"general": "General hiring", "management": "Management", "records": "Records", "breakroom": "Break Room", "it": "IT", "scheduling": "Scheduling", "hr": "HR"},
+  "event_rounds": [1, 3, 5]
+}

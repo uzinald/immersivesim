@@ -1,0 +1,255 @@
+{
+  "_comment": "Source of truth for the character art. Edit this, then run tools/prepare_pieces.py. Stages w1, w2, ... map to body weight stages; the stage weights in pounds are in RigParams.STAGE_WEIGHTS_LBS (w1 = 142 lbs, w2 = 180 lbs, w3 = 220 lbs). The prepared pieces are stage w1 while the weight-2 and weight-3 art is sampled from art/parts/.../*_w2.png and *_w3.png by the artwork transition. 'layer' orders drawing (low = behind); a variant may override it per stage. 'response_scale' optionally scales the slot's part effect values while the variant is worn. 'traits' are flags read by the rig code (e.g. follows_body: the garment follows belly/leg contact). Overlay clothing with weight-2 art lives in art/clothing/<item>/ and art/clothing.json.",
+  "canvas": {
+    "w": 2600,
+    "h": 3600
+  },
+  "padding": 2,
+  "active_outfit": "base",
+  "outfits": {
+    "base": {
+      "label": "Base (nude)",
+      "variants": {}
+    }
+  },
+  "slots": {
+    "hair_back": {
+      "layer": 0,
+      "grid": [
+        8,
+        8
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/hair_back/hair_back_base_w1.png"
+          }
+        }
+      }
+    },
+    "torso": {
+      "layer": 10,
+      "grid": [
+        44,
+        44
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/torso/torso_base_w1.png",
+            "w2": "res://art/parts/torso/torso_base_w2.png",
+            "w3": "res://art/parts/torso/torso_base_w3.png"
+          }
+        }
+      }
+    },
+    "arm_right": {
+      "layer": 8,
+      "grid": [
+        4,
+        12
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/arm_right/arm_right_base_w1.png"
+          }
+        }
+      }
+    },
+    "arm_left": {
+      "layer": 9,
+      "grid": [
+        4,
+        12
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/arm_left/arm_left_base_w1.png"
+          }
+        }
+      }
+    },
+    "hips": {
+      "layer": 30,
+      "grid": [
+        16,
+        10
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/hips/hips_base_w1.png",
+            "w2": "res://art/parts/hips/hips_base_w2.png",
+            "w3": "res://art/parts/hips/hips_base_w3.png"
+          }
+        },
+        "jeanshorts": {
+          "stages": {
+            "w1": "res://art/clothing/jeanshorts/hips_w1.png",
+            "w2": "res://art/clothing/jeanshorts/hips_w2.png",
+            "w3": "res://art/clothing/jeanshorts/hips_w3.png"
+          },
+          "layer": 55,
+          "traits": [
+            "follows_body"
+          ]
+        }
+      }
+    },
+    "leg_right": {
+      "layer": 40,
+      "grid": [
+        9,
+        22
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/leg_right/leg_right_base_w1.png",
+            "w2": "res://art/parts/leg_right/leg_right_base_w2.png",
+            "w3": "res://art/parts/leg_right/leg_right_base_w3.png"
+          }
+        }
+      }
+    },
+    "leg_left": {
+      "layer": 41,
+      "grid": [
+        9,
+        22
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/leg_left/leg_left_base_w1.png",
+            "w2": "res://art/parts/leg_left/leg_left_base_w2.png",
+            "w3": "res://art/parts/leg_left/leg_left_base_w3.png"
+          }
+        }
+      }
+    },
+    "belly": {
+      "layer": 50,
+      "grid": [
+        44,
+        56
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/belly/belly_base_w1.png",
+            "w2": "res://art/parts/belly/belly_base_w2.png",
+            "w3": "res://art/parts/belly/belly_base_w3.png"
+          },
+          "shading": {
+            "w1": "res://art/parts/belly/belly_base_w1_shading.png",
+            "w2": "res://art/parts/belly/belly_base_w2_shading.png",
+            "w3": "res://art/parts/belly/belly_base_w3_shading.png"
+          }
+        }
+      }
+    },
+    "chest": {
+      "layer": 60,
+      "grid": [
+        44,
+        28
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/chest/chest_base_w1.png",
+            "w2": "res://art/parts/chest/chest_base_w2.png",
+            "w3": "res://art/parts/chest/chest_base_w3.png"
+          }
+        }
+      }
+    },
+    "neck": {
+      "layer": 70,
+      "grid": [
+        3,
+        4
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/neck/neck_base_w1.png"
+          }
+        }
+      }
+    },
+    "head": {
+      "layer": 80,
+      "grid": [
+        8,
+        8
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/head/head_base_w1.png"
+          }
+        }
+      }
+    },
+    "eyes": {
+      "layer": 90,
+      "grid": [
+        6,
+        3
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/eyes/eyes_base_w1.png"
+          }
+        }
+      }
+    },
+    "mouth": {
+      "layer": 100,
+      "grid": [
+        4,
+        3
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/mouth/mouth_base_w1.png"
+          }
+        }
+      }
+    },
+    "hair_front": {
+      "layer": 110,
+      "grid": [
+        8,
+        8
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/hair_front/hair_front_base_w1.png"
+          }
+        }
+      }
+    },
+    "hair_side_locks": {
+      "layer": 120,
+      "grid": [
+        6,
+        10
+      ],
+      "variants": {
+        "base": {
+          "stages": {
+            "w1": "res://art/parts/hair_side_locks/hair_side_locks_base_w1.png"
+          }
+        }
+      }
+    }
+  }
+}

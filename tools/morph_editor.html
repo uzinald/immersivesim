@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8"><title>Morph editor</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#222;color:#eee;height:100vh;display:flex;flex-direction:column}
+header{padding:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main{flex:1;display:flex;gap:4px;min-height:0}
+canvas,#pv{flex:1;min-width:0;background:#888;height:100%;object-fit:contain}
+input[type=text]{width:110px}pre{margin:0;padding:6px;max-height:90px;overflow:auto}
+</style>
+<header>
+ <input type="text" id="item" list="items" placeholder="item id"><datalist id="items"></datalist>
+ <input type="text" id="piece" placeholder="piece id"><button id="open">Open</button>
+ <label>Label <input type="text" id="label"></label>
+ <label>Covers <select id="covers"></select></label>
+ <label><input type="checkbox" id="hide">hides that body part</label>
+ <label title="Pixels darker than this are lines">Line darkness <input type="number" id="threshold" style="width:55px"></label>
+ <label>Stages <select id="pair"></select></label>
+ <button id="del">Delete point</button><button id="save">Save</button><button id="build">Build</button>
+ <label>Preview <input type="range" id="pos" min="0" step="0.05" value="0"></label>
+</header>
+<main><canvas></canvas><canvas></canvas><img id="pv" alt="preview"></main>
+<pre id="log">Type an item and piece id (or pick an existing item), then Open. Click adds a point, drag moves it, wheel zooms, right-drag pans, Delete removes the selected point.</pre>
+<script>
+const $=id=>document.getElementById(id), cs=[...document.querySelectorAll('canvas')];
+let p=null, images=[], sel=-1, view={x:0,y:0,s:0}, drag=null, info, timer;
+const say=t=>$('log').textContent=t;
+async function api(url,body){
+  const r=await fetch(url,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) {const e=(await r.json()).error; say(e); throw e}
+  return r.headers.get('Content-Type').startsWith('image')?r.blob():r.json();
+}
+api('/info').then(i=>{info=i;
+  for(const id in i.items)$('items').append(new Option(id,id));
+  for(const x of i.parts)$('covers').append(new Option(x,x));});
+$('item').oninput=()=>{const x=info.items[$('item').value]; if(x)$('piece').value=x[0]};
+$('open').onclick=async()=>{
+  p=await api(`/project?item=${$('item').value}&piece=${$('piece').value}`);
+  images=[]; for(const k of ['label','covers','threshold'])$(k).value=p[k];
+  $('hide').checked=p.hide; sel=-1; view.s=0;
+  $('pair').replaceChildren(...p.art.slice(1).map((_,k)=>new Option(`${k+1} → ${k+2}`,k)));
+  $('pos').max=p.art.length-1; $('pos').value=0;
+  if(p.missing.length)return say('Add these drawings, then Open again:\n'+p.missing.join('\n'));
+  images=await Promise.all(p.art.map(a=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.src='/image?path='+encodeURIComponent(a)})));
+  say(`Loaded ${p.art.length} stages, ${p.points.length} points.`); draw(); refresh();
+};
+function draw(){
+  if(!images.length)return;
+  const k=+$('pair').value;
+  cs.forEach((c,side)=>{
+    c.width=c.clientWidth; c.height=c.clientHeight;
+    if(!view.s){view.s=Math.min(c.width/2600,c.height/3600);view.x=view.y=0}
+    const g=c.getContext('2d'); g.setTransform(view.s,0,0,view.s,view.x,view.y);
+    g.drawImage(images[k+side],0,0);
+    g.font=`${13/view.s}px sans-serif`;
+    p.points.forEach((pt,i)=>{const [x,y]=pt[k+side]; g.fillStyle=i==sel?'#ff0':'#0f8';
+      g.beginPath();g.arc(x,y,5/view.s,0,7);g.fill();g.fillStyle='#000';g.fillText(i+1,x+6/view.s,y)});
+  });
+}
+function refresh(){clearTimeout(timer); timer=setTimeout(async()=>{
+  const blob=await api('/preview',{item:p.item,piece:p.piece,points:p.points,position:+$('pos').value});
+  URL.revokeObjectURL($('pv').src); $('pv').src=URL.createObjectURL(blob)},150)}
+const at=e=>[(e.offsetX-view.x)/view.s,(e.offsetY-view.y)/view.s];
+cs.forEach((c,side)=>{
+  c.oncontextmenu=e=>e.preventDefault();
+  c.onpointerdown=e=>{
+    if(!images.length)return; c.setPointerCapture(e.pointerId);
+    if(e.button){drag={pan:[e.offsetX-view.x,e.offsetY-view.y]};return}
+    const k=+$('pair').value+side, m=at(e);
+    sel=p.points.findIndex(pt=>Math.hypot(pt[k][0]-m[0],pt[k][1]-m[1])<8/view.s);
+    if(sel<0){sel=p.points.length; p.points.push(p.art.map(()=>m.map(Math.round)))}
+    drag={k}; draw();
+  };
+  c.onpointermove=e=>{
+    if(!drag)return;
+    if(drag.pan){view.x=e.offsetX-drag.pan[0];view.y=e.offsetY-drag.pan[1]}
+    else p.points[sel][drag.k]=at(e).map(Math.round);
+    draw();
+  };
+  c.onpointerup=()=>{if(drag&&!drag.pan)refresh(); drag=null};
+  c.onwheel=e=>{e.preventDefault(); if(!images.length)return;
+    const [x,y]=at(e); view.s*=e.deltaY<0?1.2:1/1.2; view.x=e.offsetX-x*view.s; view.y=e.offsetY-y*view.s; draw()};
+});
+function remove(){if(sel>=0){p.points.splice(sel,1);sel=-1;draw();refresh()}}
+$('del').onclick=remove;
+onkeydown=e=>{if(e.key=='Delete')remove()};
+$('pair').onchange=draw; $('pos').oninput=()=>images.length&&refresh(); onresize=draw;
+function collect(){for(const k of ['label','covers'])p[k]=$(k).value; p.hide=$('hide').checked; p.threshold=+$('threshold').value; return p}
+$('save').onclick=async()=>p&&say((await api('/save',collect())).log);
+$('build').onclick=async()=>{if(!p)return; await api('/save',collect()); say('Building, this takes a minute or two...'); say((await api('/build',p)).log)};
+</script>

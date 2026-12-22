@@ -1,0 +1,18 @@
+[
+	{"id": "sticky_note", "name": "Sticky Note", "cost": 2, "duration": "round", "target": "minion", "text": "A minion's first 3 attacks deal double"},
+	{"id": "energy_drink", "name": "Energy Drink", "cost": 3, "duration": "round", "target": "minion", "text": "A minion's swing timer is 40% shorter"},
+	{"id": "out_of_office", "name": "Out of Office", "cost": 2, "duration": "round", "target": "minion", "text": "A minion sits out. All others have +4 atk"},
+	{"id": "birthday_cake", "name": "Birthday Cake", "cost": 3, "duration": "round", "target": "none", "text": "Snack (6) at fight start. All minions have +2 atk"},
+	{"id": "overtime_voucher", "name": "Overtime Voucher", "cost": 4, "duration": "round", "target": "none", "text": "The fight is 10s longer"},
+	{"id": "meeting_agenda", "name": "Meeting Agenda", "cost": 4, "duration": "round", "target": "minion", "text": "A minion gains Echo"},
+	{"id": "retreat", "name": "Team-Building Retreat", "cost": 6, "duration": "day", "target": "none", "text": "All minions have +2 atk"},
+	{"id": "training_manual", "name": "Training Manual", "cost": 4, "duration": "day", "target": "minion", "text": "A minion has +5 atk"},
+	{"id": "pip", "name": "Performance Improvement Plan", "cost": 3, "duration": "day", "target": "minion", "text": "A minion has +10 atk and Burnout (8)"},
+	{"id": "standing_desk", "name": "Standing Desk", "cost": 5, "duration": "attachment", "target": "minion", "text": "Swing timer is 1s shorter"},
+	{"id": "headphones", "name": "Noise-Cancelling Headphones", "cost": 4, "duration": "attachment", "target": "minion", "text": "+3 atk. Immune to Jam and Meetings"},
+	{"id": "stress_ball", "name": "Stress Ball", "cost": 3, "duration": "attachment", "target": "minion", "text": "Gains +5 atk each time it loses an attack to Jam"},
+	{"id": "exec_lanyard", "name": "Exec Lanyard", "cost": 3, "duration": "attachment", "target": "minion", "text": "+2 atk. Also counts as an Exec"},
+	{"id": "megaphone", "name": "Megaphone", "cost": 6, "duration": "attachment", "target": "minion", "text": "Gains Buzz"},
+	{"id": "headhunter", "name": "Headhunter Email", "cost": 5, "duration": "instant", "target": "minion", "text": "Gain a copy of a common or rare minion you own"},
+	{"id": "referral", "name": "Referral Form", "cost": 3, "duration": "instant", "target": "none", "text": "Your next Hiring Bonus today triggers twice"}
+]

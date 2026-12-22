@@ -1,0 +1,8 @@
+[
+	{"name": "Overflowing Inbox", "look": "inbox", "note": "437 unread. Some marked urgent."},
+	{"name": "Expense Report", "look": "receipt", "note": "Every receipt, itemised."},
+	{"name": "Quarterly Report", "look": "report", "note": "Due before lunch."},
+	{"name": "Client Slide Deck", "look": "deck", "note": "\"Can it pop more?\""},
+	{"name": "Budget Spreadsheet", "look": "sheet", "note": "#REF! in cell B7."},
+	{"name": "The Annual Audit", "look": "audit", "note": "They brought binders."}
+]

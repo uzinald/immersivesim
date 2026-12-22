@@ -1,0 +1,13 @@
+[
+	{"id": "corner_offices", "name": "Corner Offices", "cost": 5, "text": "Your leftmost and rightmost minions have +3 atk"},
+	{"id": "cross_training", "name": "Cross-Training", "cost": 6, "text": "Minions with two neighbors of other tribes have +2 atk"},
+	{"id": "exit_interviews", "name": "Exit Interviews", "cost": 6, "text": "When a minion burns out, Haste (2s) on all minions"},
+	{"id": "daily_standup", "name": "Daily Standup", "cost": 6, "text": "All minions start each fight with timers half elapsed"},
+	{"id": "lean_staffing", "name": "Lean Staffing", "cost": 6, "text": "With 4 or fewer minions, all have +50% atk, rounded down"},
+	{"id": "open_floor_plan", "name": "Open Floor Plan", "cost": 7, "text": "Neighbors count as each other's tribe"},
+	{"id": "performance_bonus", "name": "Performance Bonus", "cost": 5, "text": "Beat a quota by 50% or more to gain $3"},
+	{"id": "clean_desk", "name": "Clean Desk Policy", "cost": 5, "text": "All minions have +1 atk for each empty slot"},
+	{"id": "open_door", "name": "Open Door Policy", "cost": 5, "text": "A minion with an empty space or board edge beside it swings 0.5s faster"},
+	{"id": "snack_budget", "name": "Snack Budget", "cost": 5, "text": "Start each fight with Snack (3)"},
+	{"id": "hot_desking", "name": "Hot Desking", "cost": 6, "text": "Minions whose swing timer matches another minion's have +3 atk"}
+]
