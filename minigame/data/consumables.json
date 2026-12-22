@@ -1,0 +1,19 @@
+[
+	{"id": "sticky_note", "name": "Sticky Note", "cost": 4, "duration": "attachment", "target": "minion", "text": "First 2 attacks each fight deal double", "use": "equip"},
+	{"id": "energy_drink", "name": "Energy Drink", "cost": 3, "duration": "round", "target": "minion", "text": "A minion's swing timer is 40% shorter", "use": "once"},
+	{"id": "out_of_office", "name": "Out of Office", "cost": 2, "duration": "round", "target": "minion", "text": "A minion sits out. All others have +4 atk", "use": "once"},
+	{"id": "birthday_cake", "name": "Birthday Cake", "cost": 3, "duration": "round", "target": "none", "text": "Snack (6) at fight start. All minions have +2 atk", "use": "once"},
+	{"id": "overtime_voucher", "name": "Overtime Voucher", "cost": 4, "duration": "round", "target": "none", "text": "The fight is 10s longer", "use": "once"},
+	{"id": "meeting_agenda", "name": "Meeting Agenda", "cost": 6, "duration": "attachment", "target": "minion", "text": "Gains Echo", "use": "equip"},
+	{"id": "retreat", "name": "Team-Building Retreat", "cost": 6, "duration": "day", "target": "none", "text": "All minions have +2 atk", "use": "once"},
+	{"id": "training_manual", "name": "Training Manual", "cost": 4, "duration": "day", "target": "minion", "text": "A minion has +5 atk", "use": "once"},
+	{"id": "pip", "name": "Performance Improvement Plan", "cost": 3, "duration": "day", "target": "minion", "text": "A minion has +10 atk and Burnout (8)", "use": "once"},
+	{"id": "standing_desk", "name": "Standing Desk", "cost": 5, "duration": "attachment", "target": "minion", "text": "Swing timer is 1s shorter", "use": "equip"},
+	{"id": "headphones", "name": "Noise-Cancelling Headphones", "cost": 4, "duration": "attachment", "target": "minion", "text": "+3 atk. Immune to Jam and Meetings", "use": "equip"},
+	{"id": "stress_ball", "name": "Stress Ball", "cost": 3, "duration": "attachment", "target": "minion", "text": "Gains +5 atk each time it loses an attack to Jam", "use": "equip"},
+	{"id": "exec_lanyard", "name": "Exec Lanyard", "cost": 3, "duration": "attachment", "target": "minion", "text": "+2 atk. Also counts as an Exec", "use": "equip"},
+	{"id": "megaphone", "name": "Megaphone", "cost": 6, "duration": "attachment", "target": "minion", "text": "Gains Buzz", "use": "equip"},
+	{"id": "headhunter", "name": "Headhunter Email", "cost": 5, "duration": "instant", "target": "minion", "text": "Gain a copy of a common or rare minion you own", "use": "once"},
+	{"id": "referral", "name": "Referral Form", "cost": 3, "duration": "instant", "target": "none", "text": "Your next Hiring Bonus today triggers twice", "use": "once"},
+	{"id": "change_request", "name": "Change Request", "cost": 2, "duration": "instant", "target": "two", "text": "Move an item to another minion. Theirs goes back in your drawer", "use": "once"}
+]

@@ -1,0 +1,30 @@
+{
+	"max": {
+		"belly": {
+			"amplitude": 60.0,
+			"damping": 15.0,
+			"elasticity": 64.0,
+			"softness": 65.0
+		},
+		"chest": {
+			"amplitude": 67.0,
+			"damping": 15.0,
+			"elasticity": 60.0,
+			"softness": 70.0
+		}
+	},
+	"min": {
+		"belly": {
+			"amplitude": 60.0,
+			"damping": 40.0,
+			"elasticity": 65.0,
+			"softness": 25.0
+		},
+		"chest": {
+			"amplitude": 80.0,
+			"damping": 18.0,
+			"elasticity": 68.0,
+			"softness": 40.0
+		}
+	}
+}

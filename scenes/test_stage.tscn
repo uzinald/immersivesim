@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ig1glxromkaf"]
+
+[ext_resource type="Script" uid="uid://b4nwbsey7jn46" path="res://scenes/test_stage.gd" id="1"]
+[ext_resource type="Script" uid="uid://c7dkpbcjdpydk" path="res://ui/tuning_panel.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/idle_character.tscn" id="3"]
+[ext_resource type="Script" uid="uid://d057jgay10npw" path="res://scenes/test_scenery.gd" id="4"]
+[ext_resource type="Script" uid="uid://bf17o35s4oimm" path="res://scripts/rig/rig_params.gd" id="5"]
+
+[sub_resource type="Resource" id="RigParams_stage"]
+script = ExtResource("5")
+
+[node name="TestStage" type="Node2D" unique_id=1749965375]
+script = ExtResource("1")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1335880114]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1245348288]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.854902, 0.823529, 0.776471, 1)
+
+[node name="Scenery" type="Node2D" parent="." unique_id=1207004244]
+script = ExtResource("4")
+
+[node name="Character" parent="." unique_id=808043611 instance=ExtResource("3")]
+params = SubResource("RigParams_stage")
+
+[node name="TuningPanel" type="CanvasLayer" parent="." unique_id=1355171381]
+visible = false
+script = ExtResource("2")

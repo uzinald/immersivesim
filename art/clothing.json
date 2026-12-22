@@ -1,0 +1,183 @@
+{
+  "_comment": "Clothing items for ClothingManager (scripts/rig/clothing_manager.gd); see docs/clothing.md for every option. 'slots' is what an item occupies: equipping an item unequips every worn item that shares a slot. 'pieces' is how it looks: kind 'replace' swaps a body part's art for one of its manifest variants (art/layout.json 'available'), kind 'overlay' draws a new skinned layer. Layers are numbers (low = behind) or {above: part} / {below: part}, optionally per weight stage {w1: ..., w2: ...}.",
+  "slots": [
+    "torso",
+    "chest",
+    "arms",
+    "belly",
+    "hips",
+    "thighs",
+    "lower_legs"
+  ],
+  "items": {
+    "jeanshorts": {
+      "label": "Jean shorts",
+      "default_equipped": true,
+      "slots": [
+        "hips"
+      ],
+      "pieces": [
+        {
+          "kind": "overlay",
+          "id": "hips",
+          "texture": "res://art/clothing/jeanshorts/hips_w1.png",
+          "next_texture": "res://art/clothing/jeanshorts/hips_w2.png",
+          "landmark_map": "res://art/morph_maps/jeanshorts.png",
+          "next_texture_2": "res://art/clothing/jeanshorts/hips_w3.png",
+          "landmark_map_2": "res://art/morph_maps/jeanshorts_2.png",
+          "ink": "jeanshorts",
+          "reveal_map": "res://art/morph_maps/belly_reveal.png",
+          "layer": 55,
+          "grid": [16, 10],
+          "weights": {"from": "hips"},
+          "follow": [{"part": "hips", "strength": 1.0}]
+        }
+      ]
+    },
+    "halfsweater": {
+      "label": "Half sweater",
+      "default_equipped": true,
+      "slots": [
+        "torso",
+        "chest",
+        "arms"
+      ],
+      "pieces": [
+        {
+          "kind": "overlay",
+          "id": "torso",
+          "texture": "res://art/clothing/halfsweater/torso.png",
+          "layer": 57,
+          "grid": [
+            30,
+            10
+          ],
+          "weights": {
+            "from": "torso",
+            "freedom": 0.65,
+            "pin": {
+              "edge": "top",
+              "extent": 0.25
+            }
+          },
+          "follow": [
+            {
+              "part": "torso",
+              "strength": 0.6
+            },
+            {
+              "part": "belly",
+              "strength": 0.7
+            }
+          ],
+          "lag": 0.06
+        },
+        {
+          "kind": "overlay",
+          "id": "chest",
+          "texture": "res://art/clothing/halfsweater/chest.png",
+          "layer": {
+            "above": "chest"
+          },
+          "grid": [
+            36,
+            18
+          ],
+          "weights": {
+            "from": "chest",
+            "freedom": 1.5
+          },
+          "follow": [
+            {
+              "part": "chest",
+              "strength": 1.0
+            }
+          ],
+          "lag": 0.0,
+          "slack": {
+            "up": 1,
+            "edge": 0.4
+          }
+        },
+        {
+          "kind": "overlay",
+          "id": "sleeve_r",
+          "texture": "res://art/clothing/halfsweater/arm_right.png",
+          "layer": {
+            "above": "arm_right"
+          },
+          "grid": [
+            6,
+            16
+          ],
+          "weights": {
+            "from": "arm_right",
+            "freedom": 0.8
+          }
+        },
+        {
+          "kind": "overlay",
+          "id": "sleeve_l",
+          "texture": "res://art/clothing/halfsweater/arm_left.png",
+          "layer": {
+            "above": "arm_left"
+          },
+          "grid": [
+            6,
+            16
+          ],
+          "weights": {
+            "from": "arm_left",
+            "freedom": 0.8
+          }
+        }
+      ]
+    },
+    "bikinitop": {
+      "label": "Bikini top",
+      "category": "tops",
+      "primary_slot": "chest",
+      "slots": [
+        "torso",
+        "chest"
+      ],
+      "hide_parts": [
+        "chest"
+      ],
+      "pieces": [
+        {
+          "kind": "overlay",
+          "id": "chest",
+          "texture": "res://art/clothing/bikinitop/chest_w1.png",
+          "next_texture": "res://art/clothing/bikinitop/chest_w2.png",
+          "landmark_map": "res://art/morph_maps/bikinitop_chest.png",
+          "next_texture_2": "res://art/clothing/bikinitop/chest_w3.png",
+          "landmark_map_2": "res://art/morph_maps/bikinitop_chest_2.png",
+          "ink": "bikinitop_chest",
+          "layer": {
+            "above": "chest"
+          },
+          "grid": [
+            36,
+            18
+          ],
+          "weights": {
+            "from": "chest",
+            "freedom": 1.5
+          },
+          "follow": [
+            {
+              "part": "chest",
+              "strength": 1.0
+            }
+          ],
+          "lag": 0.0,
+          "slack": {
+            "up": 1,
+            "edge": 0.4
+          }
+        }
+      ]
+    }
+  }
+}

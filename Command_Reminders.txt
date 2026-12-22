@@ -1,0 +1,24 @@
+Rebuild morph maps
+
+- read rebuild_art.md
+
+## Add a recolored or retextured clothing item
+
+1. Make a folder `art/clothing/<new_id>/` using `a-z`, `0-9` and `_`, for example `bikinitop_red`.
+2. Save your drawings there with the **same file names as the original**: `chest_w1.png`, `chest_w2.png`, `chest_w3.png` for the bikini top, or `hips_w1.png` and so on for the shorts.
+   To start from copies: `python tools/rebuild_art.py template bikinitop bikinitop_red`
+3. Run `python tools/rebuild_art.py`
+
+## Repaint a variant
+
+Save over the PNGs and run `python tools/rebuild_art.py` again. Only changed variants are rebuilt.
+
+## Recolor the original body or clothing art
+
+1. Overwrite the art in `art/parts/` or `art/clothing/<original>/`.
+2. Run `python tools/rebuild_art.py rebuild`. It takes several minutes and also rebuilds all variants.
+
+- `rebuild --check` shows the detected chest shading color without changing anything.
+- `rebuild --shadow E0988A` sets it by hand. Give two colors for light and dark shading.
+
+=================================================================================================================================

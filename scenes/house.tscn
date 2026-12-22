@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlqigtvtqabk0"]
+
+[ext_resource type="Script" uid="uid://beasgtj63jpqc" path="res://life_sim/house.gd" id="1"]
+
+[node name="House" type="Node3D" unique_id=1449284308]
+script = ExtResource("1")

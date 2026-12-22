@@ -1,0 +1,30 @@
+{
+	"max": {
+		"center": 117.0,
+		"depth": 5.0,
+		"flush": 83.0,
+		"height": 26.0,
+		"hue": 349.0,
+		"normal": 125.0,
+		"roundness": 100.0,
+		"saturation": 58.0,
+		"spread": 95.0,
+		"tint_area": 56.0,
+		"upper_reach": 100.0,
+		"width": 29.0
+	},
+	"min": {
+		"center": 117.0,
+		"depth": 8.0,
+		"flush": 59.0,
+		"height": 26.0,
+		"hue": 351.0,
+		"normal": 120.0,
+		"roundness": 100.0,
+		"saturation": 64.0,
+		"spread": 100.0,
+		"tint_area": 54.0,
+		"upper_reach": 19.0,
+		"width": 19.0
+	}
+}

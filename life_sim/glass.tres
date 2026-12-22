@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dmim3jcj6l4h0"]
+
+[sub_resource type="Shader" id="Glass"]
+code = "shader_type spatial;
+render_mode cull_disabled, depth_draw_never;
+void fragment() {
+	float rim = pow(1.0 - abs(dot(NORMAL,VIEW)), 3.0);
+	float stripe = UV.x + UV.y * 0.83;
+	float glint = 1.0-smoothstep(0.0,0.025,abs(stripe-0.69));
+	ALBEDO = vec3(0.59,0.87,0.91);
+	EMISSION = vec3(0.23,0.34,0.4) + glint*0.23;
+	ALPHA = 0.12 + rim*0.35 + 0.19*glint;
+}"
+
+[resource]
+render_priority = 0
+shader = SubResource("Glass")
