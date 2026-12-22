@@ -1,0 +1,4 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+__pycache__/balance_runs/

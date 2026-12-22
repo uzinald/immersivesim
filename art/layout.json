@@ -1,0 +1,512 @@
+{
+  "canvas": {
+    "w": 2600,
+    "h": 3600
+  },
+  "padding": 2,
+  "outfit": "base",
+  "pieces": [
+    {
+      "slot": "hair_back",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_back_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 0,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 803,
+      "y": 152,
+      "w": 952,
+      "h": 734
+    },
+    {
+      "slot": "arm_right",
+      "variant": "base",
+      "texture": "res://art/pieces/arm_right_base.png",
+      "grid": [
+        4,
+        12
+      ],
+      "layer": 8,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 447,
+      "y": 887,
+      "w": 625,
+      "h": 1380
+    },
+    {
+      "slot": "arm_left",
+      "variant": "base",
+      "texture": "res://art/pieces/arm_left_base.png",
+      "grid": [
+        4,
+        12
+      ],
+      "layer": 9,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1528,
+      "y": 887,
+      "w": 625,
+      "h": 1380
+    },
+    {
+      "slot": "torso",
+      "variant": "base",
+      "texture": "res://art/pieces/torso_base.png",
+      "grid": [
+        44,
+        44
+      ],
+      "layer": 10,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 919,
+      "y": 850,
+      "w": 762,
+      "h": 743
+    },
+    {
+      "slot": "hips",
+      "variant": "base",
+      "texture": "res://art/pieces/hips_base.png",
+      "grid": [
+        16,
+        10
+      ],
+      "layer": 30,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 851,
+      "y": 1675,
+      "w": 898,
+      "h": 431
+    },
+    {
+      "slot": "leg_right",
+      "variant": "base",
+      "texture": "res://art/pieces/leg_right_base.png",
+      "grid": [
+        9,
+        22
+      ],
+      "layer": 40,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 794,
+      "y": 1886,
+      "w": 509,
+      "h": 1700
+    },
+    {
+      "slot": "leg_left",
+      "variant": "base",
+      "texture": "res://art/pieces/leg_left_base.png",
+      "grid": [
+        9,
+        22
+      ],
+      "layer": 41,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1297,
+      "y": 1886,
+      "w": 509,
+      "h": 1700
+    },
+    {
+      "slot": "belly",
+      "variant": "base",
+      "texture": "res://art/pieces/belly_base.png",
+      "grid": [
+        44,
+        56
+      ],
+      "layer": 50,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1006,
+      "y": 1493,
+      "w": 587,
+      "h": 460,
+      "shading": "res://art/parts/belly/belly_base_w1_shading.png"
+    },
+    {
+      "slot": "chest",
+      "variant": "base",
+      "texture": "res://art/pieces/chest_base.png",
+      "grid": [
+        44,
+        28
+      ],
+      "layer": 60,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 942,
+      "y": 1055,
+      "w": 716,
+      "h": 434
+    },
+    {
+      "slot": "neck",
+      "variant": "base",
+      "texture": "res://art/pieces/neck_base.png",
+      "grid": [
+        3,
+        4
+      ],
+      "layer": 70,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1189,
+      "y": 785,
+      "w": 227,
+      "h": 163
+    },
+    {
+      "slot": "head",
+      "variant": "base",
+      "texture": "res://art/pieces/head_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 80,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1029,
+      "y": 288,
+      "w": 516,
+      "h": 605
+    },
+    {
+      "slot": "eyes",
+      "variant": "base",
+      "texture": "res://art/pieces/eyes_base.png",
+      "grid": [
+        6,
+        3
+      ],
+      "layer": 90,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1077,
+      "y": 528,
+      "w": 408,
+      "h": 159
+    },
+    {
+      "slot": "mouth",
+      "variant": "base",
+      "texture": "res://art/pieces/mouth_base.png",
+      "grid": [
+        4,
+        3
+      ],
+      "layer": 100,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1240,
+      "y": 779,
+      "w": 117,
+      "h": 61
+    },
+    {
+      "slot": "hair_front",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_front_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 110,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1046,
+      "y": 28,
+      "w": 459,
+      "h": 620
+    },
+    {
+      "slot": "hair_side_locks",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_side_locks_base.png",
+      "grid": [
+        6,
+        10
+      ],
+      "layer": 120,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1040,
+      "y": 189,
+      "w": 476,
+      "h": 904
+    }
+  ],
+  "available": [
+    {
+      "slot": "hair_back",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_back_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 0,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 803,
+      "y": 152,
+      "w": 952,
+      "h": 734
+    },
+    {
+      "slot": "torso",
+      "variant": "base",
+      "texture": "res://art/pieces/torso_base.png",
+      "grid": [
+        44,
+        44
+      ],
+      "layer": 10,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 919,
+      "y": 850,
+      "w": 762,
+      "h": 743
+    },
+    {
+      "slot": "arm_right",
+      "variant": "base",
+      "texture": "res://art/pieces/arm_right_base.png",
+      "grid": [
+        4,
+        12
+      ],
+      "layer": 8,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 447,
+      "y": 887,
+      "w": 625,
+      "h": 1380
+    },
+    {
+      "slot": "arm_left",
+      "variant": "base",
+      "texture": "res://art/pieces/arm_left_base.png",
+      "grid": [
+        4,
+        12
+      ],
+      "layer": 9,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1528,
+      "y": 887,
+      "w": 625,
+      "h": 1380
+    },
+    {
+      "slot": "hips",
+      "variant": "base",
+      "texture": "res://art/pieces/hips_base.png",
+      "grid": [
+        16,
+        10
+      ],
+      "layer": 30,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 851,
+      "y": 1675,
+      "w": 898,
+      "h": 431
+    },
+    {
+      "slot": "hips",
+      "variant": "jeanshorts",
+      "texture": "res://art/pieces/hips_jeanshorts.png",
+      "grid": [
+        16,
+        10
+      ],
+      "layer": 55,
+      "response_scale": 1.0,
+      "traits": [
+        "follows_body"
+      ],
+      "x": 821,
+      "y": 1688,
+      "w": 971,
+      "h": 543
+    },
+    {
+      "slot": "leg_right",
+      "variant": "base",
+      "texture": "res://art/pieces/leg_right_base.png",
+      "grid": [
+        9,
+        22
+      ],
+      "layer": 40,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 794,
+      "y": 1886,
+      "w": 509,
+      "h": 1700
+    },
+    {
+      "slot": "leg_left",
+      "variant": "base",
+      "texture": "res://art/pieces/leg_left_base.png",
+      "grid": [
+        9,
+        22
+      ],
+      "layer": 41,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1297,
+      "y": 1886,
+      "w": 509,
+      "h": 1700
+    },
+    {
+      "slot": "belly",
+      "variant": "base",
+      "texture": "res://art/pieces/belly_base.png",
+      "grid": [
+        44,
+        56
+      ],
+      "layer": 50,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1006,
+      "y": 1493,
+      "w": 587,
+      "h": 460,
+      "shading": "res://art/parts/belly/belly_base_w1_shading.png"
+    },
+    {
+      "slot": "chest",
+      "variant": "base",
+      "texture": "res://art/pieces/chest_base.png",
+      "grid": [
+        44,
+        28
+      ],
+      "layer": 60,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 942,
+      "y": 1055,
+      "w": 716,
+      "h": 434
+    },
+    {
+      "slot": "neck",
+      "variant": "base",
+      "texture": "res://art/pieces/neck_base.png",
+      "grid": [
+        3,
+        4
+      ],
+      "layer": 70,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1189,
+      "y": 785,
+      "w": 227,
+      "h": 163
+    },
+    {
+      "slot": "head",
+      "variant": "base",
+      "texture": "res://art/pieces/head_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 80,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1029,
+      "y": 288,
+      "w": 516,
+      "h": 605
+    },
+    {
+      "slot": "eyes",
+      "variant": "base",
+      "texture": "res://art/pieces/eyes_base.png",
+      "grid": [
+        6,
+        3
+      ],
+      "layer": 90,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1077,
+      "y": 528,
+      "w": 408,
+      "h": 159
+    },
+    {
+      "slot": "mouth",
+      "variant": "base",
+      "texture": "res://art/pieces/mouth_base.png",
+      "grid": [
+        4,
+        3
+      ],
+      "layer": 100,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1240,
+      "y": 779,
+      "w": 117,
+      "h": 61
+    },
+    {
+      "slot": "hair_front",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_front_base.png",
+      "grid": [
+        8,
+        8
+      ],
+      "layer": 110,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1046,
+      "y": 28,
+      "w": 459,
+      "h": 620
+    },
+    {
+      "slot": "hair_side_locks",
+      "variant": "base",
+      "texture": "res://art/pieces/hair_side_locks_base.png",
+      "grid": [
+        6,
+        10
+      ],
+      "layer": 120,
+      "response_scale": 1.0,
+      "traits": [],
+      "x": 1040,
+      "y": 189,
+      "w": 476,
+      "h": 904
+    }
+  ]
+}

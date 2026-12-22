@@ -1,0 +1,116 @@
+{
+	"tick": 0.05,
+	"fight_seconds": 30,
+	"min_timer": 0.25,
+	"chain_limit": 8,
+	"forms_cap": 40,
+	"meeting_rate": 5,
+	"board_slots": 8,
+	"reserve_slots": 10,
+	"pocket_slots": 3,
+	"policy_slots": 2,
+	"quotas": [180, 350, 500, 640, 850, 1050, 1250, 1500],
+	"rank_quota_step": 0.35,
+	"start_money": 10,
+	"round_income": 5,
+	"over_quota_step": 0.2,
+	"over_quota_max": 3,
+	"lunch_money": 5,
+	"rarity_cost": {
+		"C": 3,
+		"R": 5,
+		"E": 8,
+		"L": 12
+	},
+	"rarity_weight": {
+		"C": 60,
+		"R": 28,
+		"E": 10,
+		"L": 2
+	},
+	"rarity_min_rank": {
+		"C": 1,
+		"R": 1,
+		"E": 1,
+		"L": 1
+	},
+	"shop_cards": 4,
+	"reroll_cost": 1,
+	"reroll_step": 1,
+	"copies_per_card": 3,
+	"active_departments": 5,
+	"departments": {"credit": "Executive Suite", "forms": "Records", "snack": "Break Room", "meeting": "Scheduling", "jam": "IT", "tempo": "Operations", "turnover": "HR", "space": "Facilities"},
+	"hour_odds": [
+		{"C": 75, "R": 23, "E": 2, "L": 0}, {"C": 70, "R": 26, "E": 4, "L": 0},
+		{"C": 56, "R": 31, "E": 12, "L": 1}, {"C": 52, "R": 33, "E": 13, "L": 2},
+		{"C": 44, "R": 34, "E": 18, "L": 4}, {"C": 40, "R": 36, "E": 19, "L": 5},
+		{"C": 34, "R": 36, "E": 23, "L": 7}, {"C": 30, "R": 36, "E": 26, "L": 8}
+	],
+	"luxury_odds": {"C": 8, "R": 37, "E": 40, "L": 15},
+	"overtime_voucher_seconds": 10,
+	"ratings": [
+		[
+			"S",
+			2.0
+		],
+		[
+			"A",
+			1.5
+		],
+		[
+			"B",
+			1.25
+		],
+		[
+			"C",
+			1.0
+		],
+		[
+			"D",
+			0.0
+		]
+	],
+	"leftovers_effects": [
+		[
+			"best",
+			"Best Thing Ever"
+		],
+		[
+			"sugar",
+			"Sugar Rush"
+		],
+		[
+			"sharing",
+			"Sharing Is Caring"
+		],
+		[
+			"seconds",
+			"Second Helping"
+		],
+		[
+			"coma",
+			"Food Coma"
+		],
+		[
+			"smell",
+			"Questionable Smell"
+		],
+		[
+			"indigestion",
+			"Indigestion"
+		],
+		[
+			"restroom",
+			"Run to the Restroom"
+		]
+	],
+  "blocks": {
+    "normal": {"name": "Normal shift", "text": "", "quota": 1.0, "pay": 0},
+    "rush": {"name": "Rush job", "text": "20s. Meet quota for +$3", "quota": 0.6, "pay": 3},
+    "edges_half": {"name": "Client: by the window", "text": "Edge desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
+    "center_half": {"name": "Client: broken vent", "text": "The two middle desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
+    "slow_start": {"name": "Client: long briefing", "text": "No attacks for 6s. +$5 if met", "quota": 0.7, "pay": 5},
+    "overtime": {"name": "Late-night shift", "text": "40s. Meet quota for +$7", "quota": 1.25, "pay": 7},
+    "rival": {"name": "Rival team", "text": "Reach 160% for an upgrade", "quota": 1.0, "pay": 0}
+  }
+}
