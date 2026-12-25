@@ -409,6 +409,10 @@ func refresh() -> void:
 			_clear_cards()
 			_fx.clear()
 			_binder_screen()
+		RunState.Phase.STARTER_PICK:
+			_clear_cards()
+			_fx.clear()
+			_starter_pick_screen()
 		RunState.Phase.RESULT:
 			_clear_cards()
 			_fx.clear()
@@ -534,6 +538,47 @@ func _binder_screen() -> void:
 		refresh())
 
 
+func _choose_starter_bundle(index: int) -> void:
+	if run.choose_starter_bundle(index):
+		refresh()
+
+
+func _starter_pick_screen() -> void:
+	_label("CHOOSE YOUR STARTING CREW", Vector2(0, 72), 58, GOLD, DESIGN.x, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("Three bundles with similar combined strength. Larger and rarer cards use more of the budget.",
+			Vector2(220, 145), 24, TEXT, 1480, HORIZONTAL_ALIGNMENT_CENTER)
+	for i in run.starter_bundles.size():
+		var at := Vector2(54 + i * 620, 218)
+		_panel(Rect2(at, Vector2(570, 688)), Color(0.07, 0.09, 0.16, 0.92), 24)
+		var bundle: Array = run.starter_bundles[i]
+		var total_slots := 0
+		for id: String in bundle:
+			total_slots += int(CardDB.cards()[id].size)
+		var per_slot := minf(112.0, 510.0 / maxf(float(total_slots) + maxf(float(bundle.size() - 1), 0.0) * 0.12, 1.0))
+		var gap := 10.0
+		var row_width := per_slot * total_slots + gap * maxf(float(bundle.size() - 1), 0.0)
+		var x := at.x + (570.0 - row_width) / 2.0
+		for id: String in bundle:
+			var card := CardView.new()
+			card.setup(id, per_slot)
+			card.position = Vector2(x, 290)
+			card.floats = false
+			card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_screen.add_child(card)
+			x += per_slot * int(CardDB.cards()[id].size) + gap
+		var names: Array = []
+		for id: String in bundle:
+			var data: Dictionary = CardDB.cards()[id]
+			names.append("%s — %s, size %d" % [data.name, data.rarity, data.size])
+		_label("%d cards  •  %d slots  •  Power %.1f" % [bundle.size(), total_slots,
+				run.starter_bundle_power(bundle)], at + Vector2(18, 535), 24, GOLD, 534, HORIZONTAL_ALIGNMENT_CENTER)
+		_label("\n".join(names), at + Vector2(34, 582), 20, TEXT, 502, HORIZONTAL_ALIGNMENT_CENTER)
+		_button("CHOOSE THIS BUNDLE", Rect2(at.x + 55, 810, 460, 72),
+				_choose_starter_bundle.bind(i), true, Color(0.18, 0.48, 0.34), 28)
+	_label("You will also receive one random consumable from your binder.", Vector2(0, 930), 22,
+			Color(1, 1, 1, 0.68), DESIGN.x, HORIZONTAL_ALIGNMENT_CENTER)
+
+
 func _result_screen() -> void:
 	_panel(Rect2(360, 90, 1200, 900), Color(0.06, 0.05, 0.10, 0.85), 30)
 	_label("Day complete", Vector2(360, 120), 60, TEXT, 1200, HORIZONTAL_ALIGNMENT_CENTER)
@@ -573,7 +618,10 @@ func _table_screen() -> void:
 			"policies": run.policies, "globals": run.globals})
 	_owned_cards(wanted, preview)
 	if shop:
-		_shop_stage(wanted)
+		# The path/event picker replaces the shop instead of leaving outdated offers visible behind it.
+		var choosing_path := not run.sandbox and (not run.invites.is_empty() or not run.event_choices.is_empty())
+		if not choosing_path:
+			_shop_stage(wanted)
 	elif report:
 		_report_stage()
 	else:
@@ -731,8 +779,6 @@ func _owned_cards(wanted: Dictionary, preview: Dictionary) -> void:
 			view.tags.append({"sticky": "Sticky Note", "energy": "Energy Drink", "out": "Out of Office", "echo": "Meeting Agenda"}[mod])
 		if inst.promoted:
 			view.tags.append("Promoted")
-		if preview.has("units") and preview.units.has(inst.uid) and preview.units[inst.uid].has("sync"):
-			view.tags.append("Sync x%d" % preview.units[inst.uid].sync)
 	_spawn_from = {}
 	if _dealing:
 		_deck_prop(dealt)
@@ -811,7 +857,8 @@ func _shop_stage(wanted: Dictionary) -> void:
 			_label("SOLD", at + Vector2(0, width * 0.75), 34, Color(1, 1, 1, 0.4), wide, HORIZONTAL_ALIGNMENT_CENTER)
 			_button("Sold", button, func() -> void: pass, false)
 			continue
-		var key := "o%d_%d_%d_%d" % [run.shops_done, run.rerolls[section], i, run.round_index]
+		# Include card identity so rerolls/path changes cannot recycle a stale card face.
+		var key := "o%d_%d_%d_%d_%s" % [run.shops_done, run.rerolls[section], i, run.round_index, id]
 		var spawn := {}
 		if not _views.has(key):
 			spawn = {"from": Rect2(at - Vector2(0, 420), Vector2(wide, width * 1.8)), "flip": true,
@@ -1000,9 +1047,7 @@ func _add_free(id: String, scroll: ScrollContainer) -> void:
 	var added := true
 	match RunState.kind_of(id):
 		"minion":
-			added = run.add_minion(id)
-			if added:
-				run.hiring_bonus(id)
+			added = run.obtain_minion(id)
 		"policy":
 			added = run.add_policy(id)
 		"consumable":
@@ -1021,6 +1066,8 @@ func _can_act() -> bool:
 
 ## Buys a shop offer. Returns the new minion's uid, -1 for other goods, 0 if it could not.
 func _buy(index: int) -> int:
+	if index < 0 or index >= run.offers.size():
+		return 0
 	var id: String = run.offers[index].id
 	var from := Rect2()
 	for view: Control in _views.values():
@@ -1202,12 +1249,8 @@ func _show_preview(id: String, beside: Control, source: Control = null) -> void:
 	var above: bool = source != null and source.uid > 0 and area.position.y >= BOARD_AT.y - 1.0
 	card.setup(id, minf(240.0 if above else 300.0, 560.0 / slots), source.uid if source != null else 0)
 	if source != null:
+		# Keep the intrinsic form (including Tripled), but don't copy temporary combat buffs.
 		card.data = source.data
-		card.live = source.live.duplicate()
-		card.live.erase("fill")
-		card.tags = source.tags
-		card.footer = source.footer
-		card.credit_bonus = source.credit_bonus
 	card.floats = false
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -1424,6 +1467,15 @@ func _play_event(event: Dictionary, animate: bool) -> void:
 			view.shine(CREDIT)
 			_fx.burst(middle, CREDIT, 36, 420.0)
 			_fx.say(text, middle, CREDIT, 40, 1.2)
+		"Triple!":
+			view.shine(GOLD)
+			view.shake()
+			_fx.burst(middle, GOLD, 20, 300.0)
+			var steps := int(event.get("promote_steps", 3))
+			_fx.say("TRIPLE!", middle + Vector2(0, -62), GOLD, 48, 1.1)
+			for step in steps:
+				var offset := (float(step) - float(steps - 1) / 2.0) * 66.0
+				_fx.say("+1 PROMOTE", middle + Vector2(offset, 18), Color(0.72, 1.0, 0.72), 23, 0.95)
 		"Eats":
 			view.pop(Color(1.0, 0.7, 0.4))
 			_fx.burst(middle, Color(0.95, 0.72, 0.42), 14, 220.0, false)

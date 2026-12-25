@@ -5,7 +5,7 @@ extends RefCounted
 const CardDB := preload("res://minigame/data/card_db.gd")
 const FightSim := preload("res://minigame/sim/fight_sim.gd")
 
-enum Phase { BINDER, SHOP, PREP, REVIEW, RESULT }
+enum Phase { BINDER, STARTER_PICK, SHOP, PREP, REVIEW, RESULT }
 
 var cfg: Dictionary = CardDB.config()
 var rng := RandomNumberGenerator.new()
@@ -28,10 +28,17 @@ var next_uid := 1
 var last_added := 0 # uid that the latest add_minion() created or merged into
 var invites: Array = [] # {dept, block}; this shop's calendar, empty once one is picked
 var event_choices: Array = [] # ids of break events on offer, empty once one is picked
+var starter_bundles: Array = [] # three size/rarity-budgeted opening choices
+var event_rounds_for_day: Array = [] # variable break timing, selected once per day
+var _hiring_chain_depth := 0
 var dept := "general" # whose candidates this shop sells
 var block := "normal" # key into cfg.blocks for the next fight
 
 ## Which abilities put a card in a department's shop.
+const STARTER_POWER_BUDGET := 5.0
+const STARTER_POWER_RARITY := {"C": 1.0, "R": 1.65, "E": 2.6, "L": 4.0}
+const STARTER_MAX_CARDS := 6
+
 const DEPARTMENTS := {
 	"management": ["credit", "steals_credit", "atk_when_credited", "base_highest_exec", "atk_if_only_exec"],
 	"records": ["forms", "take_forms", "pass_forms_left", "shred", "double_forms", "deadline_forms"],
@@ -99,14 +106,83 @@ func start_day(chosen: Array) -> bool:
 		return false
 	binder = chosen.duplicate()
 	money = int(cfg.start_money)
-	var small := binder.filter(func(id: String) -> bool:
-		return kind_of(id) == "minion" and int(info(id).size) <= 2 and _unlocked(id))
-	for i in 3:
-		if not small.is_empty():
-			add_minion(_weighted(small))
+	starter_bundles = []
+	_make_starter_bundles()
+	var possible_breaks := _shuffled([1, 2, 3, 4, 5])
+	event_rounds_for_day = possible_breaks.slice(0, rng.randi_range(2, 3))
+	event_rounds_for_day.sort()
 	var consumables := binder.filter(func(id: String) -> bool: return kind_of(id) == "consumable")
 	if not consumables.is_empty():
 		pocket.append(consumables[rng.randi_range(0, consumables.size() - 1)])
+	if starter_bundles.is_empty():
+		phase = Phase.SHOP
+		_open_shop()
+	else:
+		phase = Phase.STARTER_PICK
+	return true
+
+
+## Opening bundle strength is based on card size and rarity, not simulated win rate.
+func starter_card_power(id: String) -> float:
+	var data: Dictionary = info(id)
+	return float(data.get("size", 1)) * float(STARTER_POWER_RARITY.get(str(data.get("rarity", "C")), 1.0))
+
+
+func starter_bundle_power(bundle: Array) -> float:
+	var power := 0.0
+	for id: String in bundle:
+		power += starter_card_power(id)
+	return power
+
+
+func _make_starter_bundles() -> void:
+	starter_bundles = []
+	var pool := binder.filter(func(id: String) -> bool:
+		return kind_of(id) == "minion" and _unlocked(id))
+	if pool.is_empty():
+		return
+	for option in 3:
+		var bundle := _make_starter_bundle(pool)
+		var attempts := 0
+		while starter_bundles.has(bundle) and attempts < 8:
+			bundle = _make_starter_bundle(pool)
+			attempts += 1
+		starter_bundles.append(bundle)
+
+
+func _make_starter_bundle(pool: Array) -> Array:
+	var candidates := pool.duplicate()
+	var bundle: Array = []
+	var target := STARTER_POWER_BUDGET + rng.randf_range(-0.45, 0.45)
+	var power := 0.0
+	while not candidates.is_empty() and bundle.size() < STARTER_MAX_CARDS:
+		var remaining := target - power
+		var fitting := candidates.filter(func(id: String) -> bool:
+			return starter_card_power(id) <= remaining + 0.7)
+		if fitting.is_empty():
+			break
+		var pick := _weighted(fitting)
+		bundle.append(pick)
+		candidates.erase(pick)
+		power += starter_card_power(pick)
+		if power >= target * 0.88:
+			break
+	if bundle.is_empty():
+		var fallback := pool.duplicate()
+		fallback.sort_custom(func(a: String, b: String) -> bool:
+			return starter_card_power(a) < starter_card_power(b))
+		bundle.append(fallback[0])
+	return bundle
+
+
+func choose_starter_bundle(index: int) -> bool:
+	if phase != Phase.STARTER_PICK or index < 0 or index >= starter_bundles.size():
+		return false
+	var chosen: Array = starter_bundles[index].duplicate()
+	for id: String in chosen:
+		if not obtain_minion(id):
+			return false
+	starter_bundles = []
 	phase = Phase.SHOP
 	_open_shop()
 	return true
@@ -272,7 +348,7 @@ func _make_calendar() -> void:
 	invites = [{"dept": "general", "block": "normal"}, {"dept": departments[0], "block": blocks[0]},
 			{"dept": departments[1], "block": blocks[1]}]
 	event_choices = []
-	if round_index in cfg.event_rounds.map(func(r: float) -> int: return int(r)):
+	if round_index in event_rounds_for_day:
 		event_choices = _shuffled(["interview", "training", "cross_training", "lost_found", "expenses"]).slice(0, 3)
 
 
@@ -285,6 +361,8 @@ func choose_invite(index: int) -> void:
 	block = invite.block
 	if block == "rush":
 		globals["rush"] = true
+	elif block == "overtime":
+		globals["overtime_voucher"] = true
 	elif block in ["edges_half", "center_half", "slow_start"]:
 		globals["twist"] = block
 	if dept != "general":
@@ -298,8 +376,7 @@ func choose_event(index: int) -> void:
 	var id: String = event_choices[index]
 	event_choices = []
 	if id.begins_with("hire:"):
-		if add_minion(id.trim_prefix("hire:")):
-			hiring_bonus(id.trim_prefix("hire:"))
+		obtain_minion(id.trim_prefix("hire:"))
 		return
 	match id:
 		"interview":
@@ -342,13 +419,15 @@ func reroll(section: String) -> bool:
 
 
 func buy(index: int) -> bool:
+	if index < 0 or index >= offers.size():
+		return false
 	var offer: Dictionary = offers[index]
 	var cost := price(offer.id)
 	if offer.sold or money < cost:
 		return false
 	match kind_of(offer.id):
 		"minion":
-			if not add_minion(offer.id):
+			if not obtain_minion(offer.id):
 				return false
 			globals.erase("discount")
 		"policy":
@@ -360,8 +439,6 @@ func buy(index: int) -> bool:
 			pocket.append(offer.id)
 	money -= cost
 	offer.sold = true
-	if kind_of(offer.id) == "minion":
-		hiring_bonus(offer.id)
 	return true
 
 
@@ -379,13 +456,26 @@ func hiring_bonus(id: String) -> void:
 				globals[a.give] = int(globals.get(a.give, 0)) + int(a.n)
 
 
+## Adds a minion from any source and runs its Hiring Bonus exactly once.
+func obtain_minion(id: String) -> bool:
+	if not add_minion(id):
+		return false
+	var obtained_uid := last_added
+	if _hiring_chain_depth < 8:
+		_hiring_chain_depth += 1
+		hiring_bonus(id)
+		_hiring_chain_depth -= 1
+	last_added = obtained_uid
+	return true
+
+
 func _recruit() -> void:
 	var fits := func(id: String) -> bool:
 		return kind_of(id) == "minion" and int(info(id).size) == 1 and info(id).rarity == "C"
 	var pool := binder.filter(fits)
 	if pool.is_empty():
 		pool = CardDB.cards().keys().filter(fits)
-	add_minion(pool[rng.randi_range(0, pool.size() - 1)])
+	obtain_minion(pool[rng.randi_range(0, pool.size() - 1)])
 
 
 # --- cards ------------------------------------------------------------------
@@ -614,7 +704,7 @@ func use_consumable(index: int, targets: Array = []) -> bool:
 		"referral":
 			globals["referral"] = true
 		"headhunter":
-			if not info(inst.id).rarity in ["C", "R"] or not add_minion(inst.id):
+			if not info(inst.id).rarity in ["C", "R"] or not obtain_minion(inst.id):
 				return false
 		"training_manual":
 			inst.day_atk += 5

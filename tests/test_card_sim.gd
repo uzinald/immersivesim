@@ -14,6 +14,8 @@ func _init() -> void:
 	_forms_and_food()
 	_jam_meetings_turnover()
 	_sync()
+	_three_month_temp_sync()
+	_stacked_effects()
 	_random_boards()
 	print("card sim: %s" % ("OK" if _failures == 0 else "%d FAILED" % _failures))
 	quit(1 if _failures else 0)
@@ -136,6 +138,30 @@ func _sync() -> void:
 	var shift := _fight(["hard_worker"], {"globals": {"rush": true}})
 	_check("rush is 20s", _attacks(shift, "hard_worker"), 10)
 	_check("window client", _fight(["hard_worker"], {"globals": {"twist": "edges_half"}}).total, 30)
+
+
+func _three_month_temp_sync() -> void:
+	var r := _fight(["eager_temp", "muncher_mia"], {"eager_temp": {"day_atk": 2}})
+	var temp_uid := int(r.units.keys().filter(func(uid: int) -> bool:
+		return r.units[uid].id == "eager_temp")[0])
+	var instance: Dictionary = r.day[temp_uid]
+	var triple_events: Array = r.events.filter(func(e: Dictionary) -> bool:
+		return e.uid == temp_uid and e.text == "Triple!")
+	_check("Three-Month Temp makes ten natural swings", _attacks(r, "eager_temp"), 10)
+	_check("Sync counts three Promote steps per natural swing", instance.day_attacks, 30)
+	_check("Three-Month Temp promotes", instance.promoted, true)
+	_check("boosted damage is scored once per swing, not tripled", _scored(r, "eager_temp"), 74)
+	_check("triple promotion events are explicit", triple_events.size(), 10)
+	_check("triple event records the three steps", triple_events.all(func(e: Dictionary) -> bool:
+		return int(e.get("promote_steps", 0)) == 3), true)
+
+
+func _stacked_effects() -> void:
+	var layered := _fight(["team_lead", "hard_worker"], {
+		"team_lead": {"tripled": true, "attachment": "headphones"},
+		"hard_worker": {"day_atk": 2}})
+	_check("Tripled plus Echo stacks its Credit effects", _attacks(layered, "hard_worker"), 39)
+	_check("attack boost applies to every echoed Credit hit", _scored(layered, "hard_worker"), 234)
 
 
 func _random_boards() -> void:

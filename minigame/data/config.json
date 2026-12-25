@@ -101,8 +101,8 @@
     "edges_half": {"name": "Client: by the window", "text": "Edge desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
     "center_half": {"name": "Client: broken vent", "text": "The two middle desks deal half. +$5 if met", "quota": 0.8, "pay": 5},
     "slow_start": {"name": "Client: long briefing", "text": "No attacks for 6s. +$5 if met", "quota": 0.7, "pay": 5},
+    "overtime": {"name": "Late-night shift", "text": "Fight lasts 10s longer. Higher quota, +$7 if met", "quota": 1.25, "pay": 7},
     "rival": {"name": "Rival team", "text": "Beat their score: +$6", "quota": 1.6, "pay": 6}
   },
-  "departments": {"general": "General hiring", "management": "Management", "records": "Records", "breakroom": "Break Room", "it": "IT", "scheduling": "Scheduling", "hr": "HR"},
-  "event_rounds": [1, 3, 5]
+  "departments": {"general": "General hiring", "management": "Management", "records": "Records", "breakroom": "Break Room", "it": "IT", "scheduling": "Scheduling", "hr": "HR"}
 }

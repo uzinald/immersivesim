@@ -402,7 +402,10 @@ func _attack(u: Unit, job: Dictionary, queue: Array) -> void:
 
 	u.attacks += 1
 	var growth := _find(u, "promote")
-	u.inst.day_attacks += int(growth.get("sync_count", 1)) if synced else 1
+	var promote_steps := int(growth.get("sync_count", 1)) if synced else 1
+	u.inst.day_attacks += promote_steps
+	if synced and promote_steps > 1:
+		_log(u, "Triple!", 0, {"promote_steps": promote_steps})
 	_promote(u)
 	_changed()
 	var limit := 0
@@ -971,9 +974,11 @@ func _score(u: Unit, amount: int, text: String, sources: Array = []) -> void:
 			"sources": sources})
 
 
-func _log(u: Unit, text: String, amount: int) -> void:
+func _log(u: Unit, text: String, amount: int, extra := {}) -> void:
 	if record:
-		events.append({"t": now, "uid": u.uid, "amount": amount, "text": text, "attack": false})
+		var event := {"t": now, "uid": u.uid, "amount": amount, "text": text, "attack": false}
+		event.merge(extra, true)
+		events.append(event)
 
 
 ## A visual-only event: something passing from one card to another.

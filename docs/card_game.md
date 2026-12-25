@@ -7,7 +7,7 @@ A card auto-battler played during work blocks. Minions attack an office assignme
 ## Day flow
 
 1. **Binder:** before work, pick cards from your permanent collection. Minimum 30; use the whole collection if it is smaller.
-2. **Start gift:** 3 random minions (size 1 or 2) and 1 consumable from the binder.
+2. **Starting bundle:** choose 1 of 3 random bundles and get 1 consumable from the binder. Each bundle targets a similar combined size/rarity power; its budget uses visible card size and rarity, not simulated battle results.
 3. **Shop 1.**
 4. **Rounds 1 to 3:** shop, prep, fight, payday.
 5. **Lunch:** bonus money before the fourth round's shop.
@@ -54,17 +54,17 @@ There is no hand or card drawing. Fights are automatic. Board, reserves, money, 
 | **Snack (N)** | Adds N to your shared Snacks, which reset each fight |
 | **Eat (N)** | When attacking, spends N Snacks for the listed bonus, if you have them |
 | **Credit** | The target attacks again |
-| **Sync** | A bonus that applies when another minion's timer attack lands at the same moment. Extra attacks don't count |
+| **Sync** | Triggers when another minion's natural swing lands on the same tick. It does not multiply damage; a card may state a separate bonus such as extra Promote steps |
 | **Echo** | The card's effect happens twice. Its atk scores once |
 | **Buzz** | Gains +1 atk for the fight each time any other keyword triggers |
 | **Burnout (N)** | Leaves after N attacks and returns next round. Its slots count as empty |
-| **Promote (N)** | After N attacks in a day, gains the listed bonus for the day. Happens once |
+| **Promote (N)** | After N attacks in a day, gains the listed bonus for the day. Happens once. A synced swing can count for multiple Promote steps when its ability says so |
 | **Onboarding (Ns)** | No attacks for the first N seconds. Its swing timer starts after that |
 | **Deadline (Ns)** | The listed bonus is active in the last N seconds |
 | **Overtime (Ns)** | Keeps attacking for N seconds after the fight ends |
 | **Remote** | The effect works only from reserves. Its timer runs there, but its atk doesn't score |
 | **Handover** | The listed effect happens when you sell it |
-| **Hiring Bonus** | The listed effect happens when you buy it from the shop |
+| **Hiring Bonus** | The listed effect happens whenever you obtain it, whether bought or received free (starting bundle, event hire, Recruiter or Headhunter) |
 | **Gossip** | At fight start, copies the left neighbor's keywords, with their numbers and bonuses |
 | **Triplets** | When you own 3 copies, they merge into one Tripled card |
 
@@ -89,12 +89,13 @@ Used between rounds. ⏱ lasts one fight, 📅 the rest of the day, ⚡ is insta
 
 ## Calendar
 
-Each shop offers three invites, each a department to hire from plus a work block; one is always General and Normal. Break events come before rounds 2, 4 and 6: job interviews, training, cross-training, Lost and Found, or an expense report. Block numbers are in `config.json` (`blocks`). Departments are worked out from a card's abilities (`run_state.gd`).
+Each shop offers three invites, each a department to hire from plus a work block; one is always General and Normal. Each day rolls 2 or 3 break-event stops at different points between rounds 2 and 6, so rewards do not land on a fixed every-other-round schedule. Events include job interviews, training, cross-training, Lost and Found, or an expense report. Block numbers are in `config.json` (`blocks`). Departments are worked out from a card's abilities (`run_state.gd`).
 
 | Block | Effect |
 | --- | --- |
 | Rush job | 20s fight, 60% quota, +$3 if met. The shorter fight lowers the day score |
 | Clients | Edge desks or middle desks deal half, or no attacks for 6s; lower quota, +$5 |
+| Late-night shift | 10 extra seconds, 125% quota, +$7 if met |
 | Rival team | 160% quota, +$6. It is a score target, not a second board |
 
 ## Quotas and rating
@@ -112,6 +113,7 @@ Each shop offers three invites, each a department to hire from plus a work block
 - Start with $10. After each round gain $4, plus $1 for each full 20% over quota, up to $4 extra. Lunch adds $5.
 - A shop comes before every round. It offers 3 minions, plus 1 policy and 1 consumable, from your binder. Higher ranks unlock higher rarities.
 - Minions cost $3 common, $5 rare, $8 epic and $12 legendary. Policies and consumables use their listed cost.
+- Shop views are keyed by card identity so rerolls and changed paths cannot leave a stale face attached to a Buy button.
 - The minions and the policy/consumable pair are rerolled separately. A reroll costs $1, and each one raises that section's price by $1 until the next shop. Selling returns half the price, rounded up; a Tripled card returns half of three copies.
 
 ## Code
@@ -157,3 +159,7 @@ attack came from (`sources`); `FightSim.preview()` gives the numbers and Credit 
 - **Burned-out, sitting-out and Volunteer slots** count as empty and are not neighbors.
 - **Overtime:** only the Overtime minion acts after the buzzer.
 - **Shop:** reroll prices reset at every shop. Policies are only owned while slotted. All rarities are available at rank 1 (`rarity_min_rank`).
+
+### Sync and Three-Month Temp
+
+A synced natural swing is still one attack for damage. Three-Month Temp's Sync rule advances its Promote counter by 3 for that swing; it does **not** deal its base atk three times. Combat playback calls this out with a TRIPLE! banner and three separate +1 PROMOTE pips, while the actual damage number remains one hit.

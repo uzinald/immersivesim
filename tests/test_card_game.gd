@@ -2,6 +2,8 @@ extends SceneTree
 ## Drives the card game screen from the test stage. Needs a rendering device (not --headless).
 ## Pass a folder after -- to save screenshots.
 
+const CardDB := preload("res://minigame/data/card_db.gd")
+
 var _failures := 0
 var _shots := ""
 
@@ -21,6 +23,25 @@ func _shot(name: String) -> void:
 		await process_frame
 	if _shots != "":
 		root.get_texture().get_image().save_png(_shots.path_join(name + ".png"))
+
+
+func _check_shop_faces(game: CanvasLayer) -> void:
+	for i in game.run.offers.size():
+		var offer: Dictionary = game.run.offers[i]
+		if offer.section != "cards" or offer.sold:
+			continue
+		var face: Variant = null
+		for candidate in game._views.values():
+			if candidate.get_meta("offer", -1) == i:
+				face = candidate
+				break
+		_check("visible offer card exists", face != null)
+		if face == null:
+			continue
+		var home: Rect2 = face.get_meta("home")
+		_check("visible card ID matches Buy index", face.id == offer.id)
+		_check("visible card size matches data", face.size_slots == int(CardDB.cards()[offer.id].size))
+		_check("multi-slot hire stays in shop area", home.position.x >= 60.0 and home.end.x <= 1055.0)
 
 
 func _wait(seconds: float) -> void:
@@ -56,9 +77,27 @@ func _run() -> void:
 	stage.set_process(false)
 	await _shot("1_binder")
 	_check("start day", _press(game, "Start day"))
+	_check("three starting bundles", game.run.starter_bundles.size() == 3)
+	await _shot("1b_starter_choices")
+	_check("choose starting bundle", _press(game, "CHOOSE THIS BUNDLE"))
+	_check("shop is hidden while choosing a path", game._views.keys().filter(
+			func(key: String) -> bool: return key.begins_with("o")).is_empty())
 	await _shot("2a_calendar")
 	_check("pick an invite", _press(game, "Hiring: General"))
 	await _shot("2_shop")
+	# Force one card of each size to exercise wide-card layout and identity after a path choice.
+	var forced_offers: Array = []
+	for desired_size in [1, 2, 3]:
+		var pool: Array = CardDB.cards().keys().filter(func(id: String) -> bool:
+			return int(CardDB.cards()[id].size) == desired_size)
+		_check("card size %d exists in test library" % desired_size, not pool.is_empty())
+		if not pool.is_empty():
+			forced_offers.append({"section": "cards", "id": pool[0], "sold": false})
+	for id: String in [CardDB.policies().keys()[0], CardDB.consumables().keys()[0]]:
+		forced_offers.append({"section": "extras", "id": id, "sold": false})
+	game.run.offers = forced_offers
+	game.refresh()
+	_check_shop_faces(game)
 	var buys := 0
 	for button: Button in game.find_children("*", "Button", true, false):
 		if button.text.begins_with("Buy") or button.text == "Sold":
@@ -79,6 +118,7 @@ func _run() -> void:
 	await _shot("2c_buying")
 	await _wait(0.8)
 	_check("reroll", _press(game, "Reroll"))
+	_check_shop_faces(game)
 	_check("reroll gets dearer", game.run.reroll_cost("cards") == 2 and game.run.reroll_cost("extras") == 1)
 	await _wait(1.0)
 	_check("done shopping", _press(game, "CLOCK IN"))
@@ -114,7 +154,11 @@ func _run() -> void:
 	await _wait(0.8)
 	var views: Array = game._views.values().filter(func(n: Node) -> bool: return n.uid > 0)
 	views[0]._over = true
+	views[0].live = {"atk": 999, "timer": 0.01}
+	views[0].tags = ["Energy Drink"]
 	game._on_hover(views[0], true)
+	var preview_card: Variant = game._preview.get_child(0)
+	_check("hover preview excludes temporary buffs", preview_card.live.is_empty() and preview_card.tags.is_empty())
 	await _wait(0.5)
 	await _shot("7_hover")
 	views[0]._over = false

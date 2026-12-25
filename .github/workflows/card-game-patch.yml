@@ -1,0 +1,49 @@
+name: Card game patch checks
+
+on:
+  push:
+    branches:
+      - work/card-game-feedback
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Godot 4.8
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+
+      - name: Import project resources
+        run: godot --headless --path . --editor --quit
+
+      - name: Run card run-state tests
+        run: godot --headless --path . --script res://tests/test_card_run.gd
+
+      - name: Run card simulation tests
+        run: godot --headless --path . --script res://tests/test_card_sim.gd
+
+      - name: Package only changed card-game files
+        run: |
+          zip -r card-game-update.zip \
+            docs/card_game.md \
+            minigame/data/cards.json \
+            minigame/data/config.json \
+            minigame/run/run_state.gd \
+            minigame/sim/fight_sim.gd \
+            minigame/ui/card_text.gd \
+            minigame/ui/card_game.gd \
+            tests/test_card_game.gd \
+            tests/test_card_run.gd \
+            tests/test_card_sim.gd
+
+      - name: Upload ready-to-overlay ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-game-update
+          path: card-game-update.zip
+          retention-days: 7

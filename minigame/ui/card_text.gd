@@ -30,7 +30,7 @@ const KEYWORDS := {
 	"Triplets": "Three copies merge into one Tripled card.",
 	"Hiring Bonus": "Happens when you buy it from the shop.",
 	"Echo": "Its effect happens twice. Its atk scores once.",
-	"Sync": "Applies when another minion attacks at the same moment.",
+	"Sync": "Triggers when another minion's natural swing lands on the same tick. It does not multiply damage.",
 	"Buzz": "Gains atk each time any other keyword triggers.",
 }
 

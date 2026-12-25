@@ -10,6 +10,7 @@ func _init() -> void:
 	for run_seed in range(1, 7):
 		_play_day(run_seed)
 	_shop()
+	_free_hiring_bonus()
 	_moves()
 	print("card run: %s" % ("OK" if _failures == 0 else "%d FAILED" % _failures))
 	quit(1 if _failures else 0)
@@ -25,7 +26,15 @@ func _play_day(run_seed: int) -> void:
 	var run := RunState.new(run_seed)
 	_check("short binder refused", not run.start_day([]))
 	_check("day starts", run.start_day(run.binder))
-	_check("gift", run.minions().size() == 3 and run.pocket.size() == 1 and run.money == 10)
+	_check("three starter bundles", run.starter_bundles.size() == 3)
+	var choice := run_seed % 3
+	var selected_bundle: Array = run.starter_bundles[choice].duplicate()
+	_check("starter bundle power is bounded", run.starter_bundle_power(selected_bundle) >= 3.5
+			and run.starter_bundle_power(selected_bundle) <= 6.5)
+	_check("starter bundle chosen", run.choose_starter_bundle(choice))
+	_check("opening bundle and consumable", selected_bundle.all(func(id: String) -> bool:
+			return run.minions().any(func(inst: Dictionary) -> bool: return inst.id == id))
+			and run.pocket.size() == 1 and run.money == 10)
 	var guard := 0
 	while run.phase != RunState.Phase.RESULT and guard < 40:
 		guard += 1
@@ -56,6 +65,8 @@ func _ids(run: RefCounted, section: String) -> Array:
 func _shop() -> void:
 	var run := RunState.new(3)
 	run.start_day(run.binder)
+	_check("starter picker precedes the shop", run.phase == RunState.Phase.STARTER_PICK)
+	run.choose_starter_bundle(0)
 	var kinds: Array = run.offers.map(func(o: Dictionary) -> String: return RunState.kind_of(o.id))
 	_check("three hires, a policy, a consumable", kinds == ["minion", "minion", "minion", "policy", "consumable"])
 	run.money = 100
@@ -94,6 +105,7 @@ func _triplets_and_bonuses() -> void:
 func _calendar() -> void:
 	var run := RunState.new(3)
 	run.start_day(run.binder)
+	run.choose_starter_bundle(0)
 	_check("three invites", run.invites.size() == 3 and run.invites[0].block == "normal")
 	run.choose_invite(1)
 	_check("department shop", run.offers.filter(func(o: Dictionary) -> bool: return o.section == "cards").all(
@@ -105,6 +117,16 @@ func _calendar() -> void:
 	var before := run.minions().size()
 	run.choose_event(0)
 	_check("hired", run.minions().size() >= before and run.event_choices.is_empty())
+
+
+func _free_hiring_bonus() -> void:
+	var run := RunState.new(6)
+	run.globals["referral"] = true
+	_check("free hire succeeds", run.obtain_minion("marge"))
+	_check("free hires trigger Hiring Bonus", run.globals.get("round_pay", 0) == 2)
+	var recruiter := RunState.new(7)
+	_check("free Recruiter succeeds", recruiter.obtain_minion("recruiter"))
+	_check("Recruiter bonus recruits a free minion", recruiter.minions().size() == 2)
 
 
 func _layout(run: RefCounted) -> Array:
