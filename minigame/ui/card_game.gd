@@ -619,7 +619,7 @@ func _table_screen() -> void:
 	_owned_cards(wanted, preview)
 	if shop:
 		# The path/event picker replaces the shop instead of leaving outdated offers visible behind it.
-		var choosing_path := not run.sandbox and (not run.invites.is_empty() or not run.event_choices.is_empty())
+		var choosing_path: bool = not run.sandbox and (not run.invites.is_empty() or not run.event_choices.is_empty())
 		if not choosing_path:
 			_shop_stage(wanted)
 	elif report:

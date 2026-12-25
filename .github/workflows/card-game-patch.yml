@@ -30,6 +30,9 @@ jobs:
       - name: Run card simulation tests
         run: godot --headless --path . --script res://tests/test_card_sim.gd
 
+      - name: Run card UI smoke tests
+        run: xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --path . --rendering-method gl_compatibility --script res://tests/test_card_game.gd
+
       - name: Package only changed card-game files
         run: |
           zip -r card-game-update.zip \

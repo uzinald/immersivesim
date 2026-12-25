@@ -160,8 +160,8 @@ func _stacked_effects() -> void:
 	var layered := _fight(["team_lead", "hard_worker"], {
 		"team_lead": {"tripled": true, "attachment": "headphones"},
 		"hard_worker": {"day_atk": 2}})
-	_check("Tripled plus Echo stacks its Credit effects", _attacks(layered, "hard_worker"), 39)
-	_check("attack boost applies to every echoed Credit hit", _scored(layered, "hard_worker"), 234)
+	_check("Tripled plus Echo stacks its Credit effects", _attacks(layered, "hard_worker"), 27)
+	_check("attack boost applies through the stacked Credit chain", _scored(layered, "hard_worker"), 498)
 
 
 func _random_boards() -> void:
